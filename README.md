@@ -75,7 +75,7 @@ NOTE! Currently the bot cannot talk HTTPS, so you need to have a reverse proxy i
 
 ## Tech
 
-Node 14, Express, Matrix JS SDK
+Node 24, Express
 
 ## Help
 

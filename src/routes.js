@@ -54,7 +54,6 @@ const routes = {
             await Promise.all(promises)
             res.json({'result': 'ok'})
         } catch (e) {
-            // eslint-disable-next-line no-console
             console.error(e)
             res.status(500)
             res.json({'result': 'error'})

@@ -13,13 +13,10 @@ app.get('/', routes.getRoot)
 app.post('/alerts', routes.postAlerts)
 // Initialize Matrix client
 client.init().then(() => {
-    // eslint-disable-next-line no-console
     console.log('matrix-alertmanager initialized and ready')
     app.listen(process.env.APP_PORT, () => {})
 }).catch(e => {
-    // eslint-disable-next-line no-console
     console.error('initialization failed')
-    // eslint-disable-next-line no-console
     console.error(e?.message, e?.stack)
 })
 
