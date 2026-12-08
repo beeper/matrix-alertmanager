@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 const chai = require('chai')
 const sinon = require('sinon')
 const client = require('../src//client')
@@ -31,6 +30,7 @@ describe('routes', function() {
                 query: {
                     secret: process.env.APP_ALERTMANAGER_SECRET,
                 },
+                get: () => undefined,
             }
             this.res = {
                 json: sinon.spy()

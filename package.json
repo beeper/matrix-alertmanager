@@ -24,18 +24,22 @@
   "author": "Jason Robinson",
   "license": "MIT",
   "devDependencies": {
-    "chai": "^4.3.4",
-    "eslint": "^7.32.0",
-    "mocha": "^9.1.1",
-    "nodemon": "^2.0.12",
-    "npm-check-updates": "^11.8.5",
-    "sinon": "^11.1.2"
+    "@eslint/js": "^10.0.1",
+    "chai": "^6.3.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "mocha": "^12.0.3",
+    "nodemon": "^3.1.14",
+    "sinon": "^22.1.0"
   },
   "dependencies": {
-    "diff": "^8.0.2",
+    "diff": "^9.0.0",
     "dotenv": "^10.0.0",
-    "express": "^4.17.1",
-    "matrix-js-sdk": "^12.5.0",
+    "express": "^5.3.0",
     "striptags": "^3.2.0"
+  },
+  "overrides": {
+    "glob": "^14.0.8",
+    "minimatch": "^11.0.11"
   }
 }

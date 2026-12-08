@@ -34,7 +34,8 @@ const routes = {
             return
         }
 
-        const alerts = utils.parseAlerts(req.body)
+        const body = req.body || {}
+        const alerts = utils.parseAlerts(body)
 
         if (!alerts) {
             console.warn("received request with no alerts in payload")
@@ -42,9 +43,9 @@ const routes = {
             return
         }
 
-        const roomId = utils.getRoomForReceiver(req.body.receiver)
+        const roomId = utils.getRoomForReceiver(body.receiver)
         if (!roomId) {
-            console.warn(`received request for unconfigured receiver ${req.body.receiver}`)
+            console.warn(`received request for unconfigured receiver ${body.receiver}`)
             res.json({'result': 'no rooms configured for this receiver'})
             return
         }
@@ -54,7 +55,6 @@ const routes = {
             await Promise.all(promises)
             res.json({'result': 'ok'})
         } catch (e) {
-            // eslint-disable-next-line no-console
             console.error(e)
             res.status(500)
             res.json({'result': 'error'})
